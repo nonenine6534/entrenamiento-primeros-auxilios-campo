@@ -1,0 +1,13 @@
+const assert=require("assert");
+const {preguntas,evaluar,registrarPractica}=require("./app.js");
+const perfecto=evaluar(preguntas,preguntas.map(p=>p.correcta));
+assert.strictEqual(perfecto.nota,100); assert.strictEqual(perfecto.nivel,"apto");
+const parcial=evaluar(preguntas,[0,1,1,0,0]);
+assert.strictEqual(parcial.aciertos,4);
+assert.deepStrictEqual(parcial.repasar,["fractura"]);
+const cero=evaluar(preguntas,[2,0,0,2,0]);
+assert.strictEqual(cero.nota,0); assert.strictEqual(cero.repasar.length,5);
+assert.throws(()=>evaluar(preguntas,[0,1]));
+const reg=registrarPractica([],"Ana",parcial,"2026-12-29");
+assert.strictEqual(reg.length,1); assert.strictEqual(reg[0].nota,80);
+console.log("6 pruebas OK");

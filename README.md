@@ -1,21 +1,31 @@
-# Entrenamiento de primeros auxilios
+# Entrenamiento de primeros auxilios en campo
 
-Cuestionario y registro de práctica de primeros auxilios en campo.
+Cuestionario corto de práctica (hemorragia, atragantamiento, quemadura, RCP
+y fractura) con nota, nivel y temas a repasar, más un registro de prácticas.
 
-Categoría: Sistemas militares (simulación y gestión). Proyecto de Carlos Destrades (nonenine6534), parte de su serie de 70 repositorios de práctica.
+## Problema que resuelve
 
-## Cómo correrlo
+Hacer el cuestionario sin corrección no dice qué reforzar. Aquí cada
+respuesta se evalúa al momento: aciertos, nota sobre 100, nivel
+(apto / reforzar / repetir práctica) y la lista exacta de temas fallados.
+El registro guarda nombre, fecha, nota y temas por alumno.
+
+## Cómo ejecutar
 
 ```bash
 node app.js
+node test.js
 ```
 
-## Qué incluye
+Sin dependencias. `app.js` exporta `preguntas`, `evaluar` y
+`registrarPractica`.
 
-- Código fuente pequeño, comentado y ejecutable sin dependencias externas.
-- Datos de ejemplo para probarlo al instante.
-- `app.js` para Node.js.
+## Ejemplo
+
+Con 4 de 5 aciertos la nota es 80 (apto) y el tema a repasar es `fractura`.
 
 ## Nota
 
-Proyecto educativo y de simulación/gestión. No contiene instrucciones de armas ni datos reales sensibles.
+Proyecto de práctica de Carlos Destrades (nonenine6534), serie de 70 repos.
+Material educativo básico: no sustituye formación sanitaria ni protocolos
+oficiales de emergencias.
